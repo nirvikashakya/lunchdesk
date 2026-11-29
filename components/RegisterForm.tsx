@@ -1,42 +1,77 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import type { FormEvent } from "react";
 
 export function RegisterForm() {
   const router = useRouter();
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    router.push("/login");
+    if (password !== confirmPassword) {
+      setPasswordError("Passwords do not match.");
+      return;
+    }
+    router.push("/register/success");
   }
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="name">Full name</label>
-          <input type="text" id="name" name="name" required />
+          <input id="name" name="name" type="text" placeholder="e.g. Maya Chen" autoComplete="name" required />
         </div>
         <div className="field">
-          <label htmlFor="email">Email</label>
-          <input type="email" id="email" name="email" required />
+          <label htmlFor="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="name@company.com" autoComplete="email" required />
         </div>
         <div className="field">
           <label htmlFor="password">Password</label>
-          <input type="password" id="password" name="password" required />
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Create a password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => {
+              const value = event.target.value;
+              setPassword(value);
+              if (passwordError) setPasswordError(value === confirmPassword ? "" : passwordError);
+            }}
+            required
+          />
         </div>
         <div className="field">
-          <label htmlFor="confirm">Confirm password</label>
-          <input type="password" id="confirm" name="confirm" required />
+          <label htmlFor="confirm-password">Confirm password</label>
+          <input
+            id="confirm-password"
+            name="confirmPassword"
+            type="password"
+            placeholder="Enter your password again"
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(event) => {
+              const value = event.target.value;
+              setConfirmPassword(value);
+              if (passwordError) setPasswordError(value === password ? "" : passwordError);
+            }}
+            aria-invalid={Boolean(passwordError)}
+            aria-describedby={passwordError ? "password-error" : undefined}
+            required
+          />
+          {passwordError ? <p className="form-error" id="password-error" role="alert">{passwordError}</p> : null}
         </div>
-        <button type="submit" className="btn btn-block">
-          Register
-        </button>
+        <button type="submit" className="btn btn-block auth-submit">Register</button>
       </form>
       <p className="switch">
-        Already registered? <Link href="/login">Log in</Link>
+        Already have an account? <Link href="/login">Login here.</Link>
       </p>
     </>
   );

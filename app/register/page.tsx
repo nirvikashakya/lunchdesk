@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { RegisterForm } from "@/components/RegisterForm";
 
 export const metadata: Metadata = { title: "Register" };
 
 export default function RegisterPage() {
   return (
-    <main className="auth-page">
-      <div className="card auth-card">
-        <div className="brand">LunchDesk</div>
-        <h1>Create your account</h1>
-        <p className="sub">Subscribe to get access and a Rs. 1000 lunch balance.</p>
+    <main className="auth-register-layout">
+      <section className="auth-register-content">
+        <p className="auth-eyebrow">Employee registration</p>
+        <h1>Create Your Account</h1>
+        <p className="auth-intro">Use your workplace details to get started. All fields are required.</p>
         <RegisterForm />
-      </div>
+      </section>
     </main>
   );
 }
