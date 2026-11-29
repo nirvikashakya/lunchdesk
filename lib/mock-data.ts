@@ -1,4 +1,4 @@
-﻿import type { Meal, Notification, Order, Transaction } from "./types";
+import type { Meal, Notification, Order, Transaction } from "./types";
 
 /** Mock data for the November 2026 prototype. */
 export const APP_TODAY = new Date(2026, 10, 28);
@@ -28,7 +28,7 @@ export const dashboardStats = [
 export const balanceStats = [
   { label: "Current balance", value: "Rs. 760", note: "Includes Rs. 240 reserved for meals" },
   { label: "Total deposited", value: "Rs. 1,000", note: "Deposits received into your account" },
-  { label: "Reserved amount", value: "Rs. 240", note: "Set aside for an upcoming meal" },
+  { label: "Reserved", value: "Rs. 240", note: "Set aside for an upcoming meal" },
 ];
 
 export const allOrders: Order[] = [
