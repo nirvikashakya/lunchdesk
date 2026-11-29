@@ -1,7 +1,6 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
-import { AppShell } from "./AppShell";
 import {
   STATUS_LABELS,
   WEEKDAYS,
@@ -58,7 +57,6 @@ export function MealCalendar() {
   );
 
   function selectDay(cell: DayCell) {
-    if (cell.isWeekend) return;
     setSelectedDate(cell.date);
     setSelectedMealId(cell.meal?.id ?? meals[0].id);
   }
@@ -100,15 +98,11 @@ export function MealCalendar() {
   const panelStatus = selectedDay
     ? selectedDay.isWeekend
       ? "No menu on weekends."
-      : `${selectedDay.meal?.name ?? "No meal"} Â· ${STATUS_LABELS[selectedDay.status]}`
+      : `${selectedDay.meal?.name ?? "No meal"} \u00b7 ${STATUS_LABELS[selectedDay.status]}`
     : "Click a day to see its meal and status.";
 
   return (
-    <AppShell
-      title="Meal Calendar"
-      description="Pick a day to order, change or cancel your meal."
-    >
-      <div className="cal-layout">
+    <div className="cal-layout">
         <section className="card cal-card" aria-labelledby="calendar-heading">
           <div className="cal-toolbar">
             <h2 id="calendar-heading">{formatMonth(viewDate)}</h2>
@@ -119,7 +113,7 @@ export function MealCalendar() {
                 onClick={() => changeMonth(-1)}
                 aria-label="Previous month"
               >
-                â€¹
+                {"\u2039"}
               </button>
               <button className="btn btn-outline" type="button" onClick={goToToday}>
                 Today
@@ -130,7 +124,7 @@ export function MealCalendar() {
                 onClick={() => changeMonth(1)}
                 aria-label="Next month"
               >
-                â€º
+                {"\u203A"}
               </button>
             </div>
           </div>
@@ -167,7 +161,6 @@ export function MealCalendar() {
                     type="button"
                     className={classes.join(" ")}
                     onClick={() => selectDay(cell)}
-                    disabled={cell.isWeekend}
                     aria-pressed={cell.date === selectedDate}
                     aria-label={`${formatFullDate(cell.date)}: ${description}`}
                   >
@@ -226,7 +219,7 @@ export function MealCalendar() {
           ) : null}
         </aside>
       </div>
-    </AppShell>
   );
 }
+
 

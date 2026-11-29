@@ -292,6 +292,7 @@ td.num, th.num { text-align: right; }
 }
 .cell.weekend { background: #EEF0EC; color: #9AA59E; cursor: default; }
 .cell.today { border: 2px solid var(--primary); background: var(--secondary); }
+.cell.weekend.today { background: #EEF0EC; }
 .cell.selected { outline: 2px solid var(--primary); outline-offset: 1px; }
 .cell:disabled { cursor: default; }
 .side-panel { position: sticky; top: 24px; min-width: 0; }

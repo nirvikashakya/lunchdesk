@@ -1,3 +1,5 @@
-﻿export default function Page() {
-  return null;
+﻿import { MealCalendar } from "@/components/MealCalendar";
+
+export default function EmployeeCalendarPage() {
+  return <MealCalendar />;
 }
