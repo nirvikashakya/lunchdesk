@@ -8,7 +8,7 @@
   --muted: #5F7A6D;
   --border: #D5E1D6;
   --radius: 8px;
-  --font: 'Inter', Arial, sans-serif;
+  --font: var(--font-inter), Arial, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -232,7 +232,7 @@ td.num, th.num { text-align: right; }
 }
 .cal-nav { display: flex; align-items: center; gap: 8px; }
 .cal-nav .btn {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   font-size: 13px;
   margin-top: 0;

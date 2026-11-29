@@ -2,7 +2,7 @@
 
 ## Decisions
 
-- **Order cutoff:** 10:00 AM on the meal day
+- **Order cutoff:** 10:00 AM Asia/Kathmandu on the meal day
 - **Cancellation:** Cancelling before the cutoff is free. After the cutoff, the meal cost is charged, with no refund
 - **QR code:** Valid for 1 minute
 - **Subscription:** Gives system access and a Rs. 1000 balance

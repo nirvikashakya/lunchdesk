@@ -10,6 +10,7 @@ import {
   getMealByName,
 } from "@/lib/calendar";
 import { APP_TODAY, meals } from "@/lib/mock-data";
+import { canOrderOn, isBeforeCutoff } from "@/lib/business-rules";
 import type { CalendarCell, OrderStatus } from "@/lib/types";
 
 type DayOverride = {
@@ -73,7 +74,7 @@ export function MealCalendar() {
   }
 
   function saveOrder() {
-    if (!selectedDay || selectedDay.isWeekend) return;
+    if (!selectedDay || !canOrderOn(selectedDay.date)) return;
     const meal = meals.find((item) => item.id === selectedMealId) ?? meals[0];
 
     setOverrides((previous) => ({
@@ -89,7 +90,10 @@ export function MealCalendar() {
 
     setOverrides((previous) => ({
       ...previous,
-      [selectedDay.date]: { meal: mealName, status: "cancelled" },
+      [selectedDay.date]: {
+        meal: mealName,
+        status: isBeforeCutoff(selectedDay.date) ? "cancelled" : "charged",
+      },
     }));
   }
 
@@ -198,7 +202,12 @@ export function MealCalendar() {
                   {meal.name}
                 </label>
               ))}
-              <button className="btn btn-block" type="button" onClick={saveOrder}>
+              <button
+                className="btn btn-block"
+                type="button"
+                onClick={saveOrder}
+                disabled={!canOrderOn(selectedDay.date)}
+              >
                 Save order
               </button>
               <button
@@ -210,8 +219,8 @@ export function MealCalendar() {
                 Cancel order
               </button>
               <p className="note">
-                Cancel before 10:00 AM on the meal day for free. After that the meal cost is
-                charged.
+                Orders are available up to 7 days ahead. Cancel before 10:00 AM
+                Asia/Kathmandu on the meal day for free; later cancellations are charged.
               </p>
             </div>
           ) : null}
