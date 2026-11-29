@@ -1,10 +1,11 @@
-export type OrderStatus =
-  | "nomenu"
+﻿export type OrderStatus =
   | "ordered"
   | "collected"
+  | "charged"
   | "missed"
-  | "cancelled"
-  | "charged";
+  | "cancelled";
+
+export type CalendarStatus = OrderStatus | "nomenu";
 
 export type Meal = {
   id: string;
@@ -16,7 +17,7 @@ export type CalendarDay = {
   date: string;
   day: number;
   meal: Meal | null;
-  status: OrderStatus;
+  status: CalendarStatus;
   isWeekend: boolean;
   isToday: boolean;
 };

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import { AppShell } from "./AppShell";
@@ -100,7 +100,7 @@ export function MealCalendar() {
   const panelStatus = selectedDay
     ? selectedDay.isWeekend
       ? "No menu on weekends."
-      : `${selectedDay.meal?.name ?? "No meal"} · ${STATUS_LABELS[selectedDay.status]}`
+      : `${selectedDay.meal?.name ?? "No meal"} Â· ${STATUS_LABELS[selectedDay.status]}`
     : "Click a day to see its meal and status.";
 
   return (
@@ -119,7 +119,7 @@ export function MealCalendar() {
                 onClick={() => changeMonth(-1)}
                 aria-label="Previous month"
               >
-                ‹
+                â€¹
               </button>
               <button className="btn btn-outline" type="button" onClick={goToToday}>
                 Today
@@ -130,7 +130,7 @@ export function MealCalendar() {
                 onClick={() => changeMonth(1)}
                 aria-label="Next month"
               >
-                ›
+                â€º
               </button>
             </div>
           </div>
@@ -229,3 +229,4 @@ export function MealCalendar() {
     </AppShell>
   );
 }
+

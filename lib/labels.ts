@@ -1,10 +1,9 @@
-import type { OrderStatus } from "./types";
+﻿import type { OrderStatus } from "./types";
 
 export const STATUS_LABELS: Record<OrderStatus, string> = {
-  nomenu: "No menu",
   ordered: "Ordered",
   collected: "Collected",
+  charged: "Charged",
   missed: "Missed",
   cancelled: "Cancelled",
-  charged: "Charged",
 };

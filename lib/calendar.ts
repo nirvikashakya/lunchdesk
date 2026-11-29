@@ -1,8 +1,8 @@
-import { STATUS_LABELS } from "./labels";
+﻿import { STATUS_LABELS as ORDER_STATUS_LABELS } from "./labels";
 import { APP_TODAY, meals } from "./mock-data";
-import type { CalendarCell, CalendarDay, Meal, OrderStatus } from "./types";
+import type { CalendarCell, CalendarDay, CalendarStatus, Meal, OrderStatus } from "./types";
 
-export { STATUS_LABELS };
+export const STATUS_LABELS: Record<CalendarStatus, string> = { ...ORDER_STATUS_LABELS, nomenu: "No menu" };
 
 export const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
 
@@ -117,7 +117,7 @@ export function buildCalendarCells(
     const date = new Date(year, monthIndex, day);
     const weekend = isWeekend(date);
     let mealName: string | null = null;
-    let status: OrderStatus = "nomenu";
+    let status: CalendarStatus = "nomenu";
 
     if (!weekend) {
       if (isFixedMonth) {
@@ -143,3 +143,4 @@ export function buildCalendarCells(
 
   return cells;
 }
+

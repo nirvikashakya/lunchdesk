@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
@@ -14,16 +14,24 @@ const pageTitles: Record<string, string> = {
   "/employee/notifications": "Notifications",
 };
 
+const pageDescriptions: Record<string, string> = {
+  "/employee/dashboard": "Your meals, balance and cutoff time in one place.",
+};
+
 export default function EmployeeLayout({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
   const title = pageTitles[pathname] ?? "Workspace";
+  const description = pageDescriptions[pathname];
 
   return (
     <div className="app">
       <Sidebar />
       <main className="main">
         <header className="page-head">
-          <h1>{title}</h1>
+          <div>
+            <h1>{title}</h1>
+            {description ? <p>{description}</p> : null}
+          </div>
           <div className="top-user">{employee.name}</div>
         </header>
         {children}
