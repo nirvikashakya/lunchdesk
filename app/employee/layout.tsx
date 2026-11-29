@@ -16,6 +16,10 @@ const pageTitles: Record<string, string> = {
 
 const pageDescriptions: Record<string, string> = {
   "/employee/dashboard": "Your meals, balance and cutoff time in one place.",
+  "/employee/qr": "Show this code to collect your meal.",
+  "/employee/orders": "Every meal you have ordered.",
+  "/employee/balance": "Your meal balance, deposits and spending in one place.",
+  "/employee/notifications": "Updates about your orders and balance.",
 };
 
 export default function EmployeeLayout({ children }: Readonly<{ children: ReactNode }>) {
