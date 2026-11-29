@@ -165,6 +165,7 @@ button, input { font-family: inherit; }
 
 /* Stat cards */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.stats-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .stat { padding: 16px; }
 .stat .label { color: var(--muted); font-size: 12px; }
 .stat .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
@@ -185,6 +186,7 @@ td.num, th.num { text-align: right; }
 }
 .tag.debit { background: #FBE9E7; color: #B3392B; }
 .tag.credit { background: #E3F1E6; color: #1E6B3A; }
+.tag.pending { background: #FFF1D6; color: #8A5A00; }
 
 /* Status labels */
 .s-ordered { background: var(--secondary); color: var(--primary); }
@@ -331,6 +333,8 @@ td.num, th.num { text-align: right; }
 /* Tablet: stack the calendar panel below the grid */
 @media (max-width: 1024px) {
   .cal-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin-scan-layout { grid-template-columns: minmax(0, 1fr); }
+  .stats-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .side-panel { position: static; }
 }
 
@@ -487,3 +491,24 @@ td.num, th.num { text-align: right; }
   .auth-register-layout { grid-template-columns: minmax(0, 1fr); padding: 0 24px; }
   .auth-register-content { grid-column: 1; padding: 48px 0 32px; }
 }
+
+/* Admin pages */
+.admin-scan-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 16px; align-items: stretch; }
+.scan-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.scan-camera-state { color: var(--muted); font-size: 12px; }
+.scanner-placeholder { min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px; padding: 24px; border-radius: var(--radius); background: #F0F4EE; color: var(--muted); text-align: center; }
+.scanner-placeholder svg { width: 96px; height: 96px; fill: none; stroke: #789C68; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.scanner-placeholder p { font-size: 13px; }
+.scan-result-card h2 { margin-top: 24px; font-size: 22px; }
+.scan-result { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--radius); }
+.scan-result strong { font-size: 14px; }
+.scan-result span { font-size: 12px; }
+.scan-result.valid { background: #E3F1E6; color: #1E6B3A; }
+.scan-result.expired { background: #FBE9E7; color: #B3392B; }
+.scan-meal-card { display: grid; gap: 8px; margin-top: 20px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #FAFBF9; }
+.scan-meal-card strong { font-size: 16px; }
+.scan-meal-card span { color: var(--muted); font-size: 12px; }
+.admin-table-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.admin-table-heading .sub-title { margin: 4px 0 0; }
+.admin-edit-btn { min-height: 44px; margin-top: 0; padding: 0 14px; font-size: 13px; }
+.table-total td { background: var(--background); font-weight: 700; }

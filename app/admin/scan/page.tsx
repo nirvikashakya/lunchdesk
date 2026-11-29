@@ -1,4 +1,5 @@
-﻿export default function Page() {
-  return <h1>Admin Scan</h1>;
-}
+﻿import { AdminScanPanel } from "@/components/AdminScanPanel";
 
+export default function AdminScanPage() {
+  return <AdminScanPanel />;
+}
