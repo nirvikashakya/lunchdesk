@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
@@ -16,6 +16,7 @@ const pageTitles: Record<string, string> = {
 
 const pageDescriptions: Record<string, string> = {
   "/employee/dashboard": "Your meals, balance and cutoff time in one place.",
+  "/employee/calendar": "Pick a day to order, change or cancel your meal.",
   "/employee/qr": "Show this code to collect your meal.",
   "/employee/orders": "Every meal you have ordered.",
   "/employee/balance": "Your meal balance, deposits and spending in one place.",
